@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include <optional>
+#include <vector>
 
 using android::IBinder;
 using android::IGraphicBufferProducer;
@@ -23,4 +24,12 @@ extern "C" void* _ZN7android7SurfaceC1ERKNS_2spINS_22IGraphicBufferProducerEEEb(
         void* thisptr, const sp<IGraphicBufferProducer>& bufferProducer, bool controlledByApp) {
     return _ZN7android7SurfaceC1ERKNS_2spINS_22IGraphicBufferProducerEEEbRKNS1_INS_7IBinderEEENSt3__18optionalINS2_13SurfaceConfigEEE(
             thisptr, bufferProducer, controlledByApp, nullptr, std::nullopt);
+
+extern "C" void
+_ZN7android18BnProducerListener18onBuffersDiscardedERKNSt3__16vectorIiNS1_9allocatorIiEEEE(
+        void*, const std::vector<int>&) {}
+
+extern "C" int _ZN7android30pushBlankBuffersToNativeWindowEP13ANativeWindow(void*) {
+    return 0;
+}
 }
